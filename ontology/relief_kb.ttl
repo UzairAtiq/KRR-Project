@@ -1,0 +1,305 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rkb:  <http://example.org/reliefkb#> .
+
+<http://example.org/reliefkb> a owl:Ontology ;
+    rdfs:label "ReliefKB Post-Flood Aid Ontology" ;
+    rdfs:comment "OWL 2 DL vocabulary and ABox for flood relief eligibility, vulnerability classification, and auditability." .
+
+# =============================================================================
+# CLASSES (TBox Taxonomy)
+# =============================================================================
+
+rkb:Household a owl:Class .
+rkb:Person a owl:Class .
+rkb:ReliefItem a owl:Class .
+
+rkb:FoodPackage a owl:Class ; rdfs:subClassOf rkb:ReliefItem .
+rkb:ShelterKit  a owl:Class ; rdfs:subClassOf rkb:ReliefItem .
+rkb:HygieneKit  a owl:Class ; rdfs:subClassOf rkb:ReliefItem .
+rkb:CashGrant   a owl:Class ; rdfs:subClassOf rkb:ReliefItem .
+
+rkb:RegisteredHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasValidCNIC ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:UnregisteredHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasValidCNIC ; owl:hasValue false ]
+        )
+    ] .
+
+# Vulnerable Household (T1.3 / T2.4 Formal Definition):
+# A household with an infant (<1 yr), child under 5, disabled member, or elderly member (>=65).
+rkb:InfantHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasInfant ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:YoungChildHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasChildUnder5 ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:DisabledMemberHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasDisabledMember ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:ElderlyHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasElderlyMember ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:VulnerableHousehold a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            rkb:InfantHousehold
+            rkb:YoungChildHousehold
+            rkb:DisabledMemberHousehold
+            rkb:ElderlyHousehold
+        )
+    ] .
+
+# Strict Base Eligibility Classes (before defeasible Rule 4/5/6/9 overrides)
+rkb:ShelterBaseEligible a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:houseDamage ; owl:hasValue "Full" ]
+        )
+    ] .
+
+rkb:FoodBaseEligible a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:inFloodZone ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:HygieneBaseEligible a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:hasChildUnder5 ; owl:hasValue true ]
+        )
+    ] .
+
+rkb:RecentAidRecipient a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            rkb:Household
+            [ a owl:Restriction ; owl:onProperty rkb:aidInLast30Days ; owl:hasValue true ]
+        )
+    ] .
+
+# =============================================================================
+# PROPERTIES (Roles & Datatype Properties)
+# =============================================================================
+
+rkb:headName        a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:string .
+rkb:cnicCode        a owl:DatatypeProperty, owl:InverseFunctionalProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:string .
+rkb:hasValidCNIC    a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:memberCount     a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:integer .
+rkb:hasInfant       a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:hasChildUnder5  a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:hasDisabledMember a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:hasElderlyMember  a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:houseDamage     a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:string .
+rkb:inFloodZone     a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:aidInLast30Days a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+rkb:priorAidType    a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:string .
+rkb:priorAidDaysAgo a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:integer .
+rkb:incomeLost      a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:string .
+rkb:isGovtEmployee  a owl:DatatypeProperty ; rdfs:domain rkb:Household ; rdfs:range xsd:boolean .
+
+# =============================================================================
+# INDIVIDUALS (ABox: Test Households H1 - H10)
+# Note: Under OWA, unknown fields on H5 are omitted rather than asserted false.
+# =============================================================================
+
+rkb:H1 a rkb:Household ;
+    rkb:headName "Rashid" ;
+    rkb:cnicCode "C-101" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 6 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "Crops" ;
+    rkb:isGovtEmployee false .
+
+rkb:H2 a rkb:Household ;
+    rkb:headName "Nadeem" ;
+    rkb:cnicCode "C-102" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 4 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 false ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Partial" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days true ;
+    rkb:priorAidType "Food" ;
+    rkb:priorAidDaysAgo 10 ;
+    rkb:incomeLost "None" ;
+    rkb:isGovtEmployee true .
+
+rkb:H3 a rkb:Household ;
+    rkb:headName "Shazia" ;
+    rkb:hasValidCNIC false ;
+    rkb:memberCount 5 ;
+    rkb:hasInfant true ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "Crops" ;
+    rkb:isGovtEmployee false .
+
+rkb:H4 a rkb:Household ;
+    rkb:headName "Tariq" ;
+    rkb:cnicCode "C-104" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 3 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 false ;
+    rkb:hasDisabledMember true ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days true ;
+    rkb:priorAidType "Shelter kit" ;
+    rkb:priorAidDaysAgo 20 ;
+    rkb:incomeLost "Livestock" ;
+    rkb:isGovtEmployee false .
+
+rkb:H5 a rkb:Household ;
+    rkb:headName "Bushra" ;
+    rkb:cnicCode "C-105" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 7 ;
+    rkb:hasInfant true ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    # houseDamage and incomeLost omitted (Unknown under Open-World Assumption)
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days false ;
+    rkb:isGovtEmployee false .
+
+rkb:H6 a rkb:Household ;
+    rkb:headName "Ghulam" ;
+    rkb:cnicCode "C-106" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 2 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 false ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember true ;
+    rkb:houseDamage "Partial" ;
+    rkb:inFloodZone false ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "Livestock" ;
+    rkb:isGovtEmployee false .
+
+rkb:H7 a rkb:Household ;
+    rkb:headName "Kashif" ;
+    rkb:cnicCode "C-107" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 5 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 false ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "Crops" ;
+    rkb:isGovtEmployee true .
+
+rkb:H8 a rkb:Household ;
+    rkb:headName "Saima" ;
+    rkb:cnicCode "C-108" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 6 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days true ;
+    rkb:priorAidType "Food" ;
+    rkb:priorAidDaysAgo 5 ;
+    rkb:incomeLost "Crops" ;
+    rkb:isGovtEmployee false .
+
+rkb:H9 a rkb:Household ;
+    rkb:headName "Rasheed" ;
+    rkb:cnicCode "C-101" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 6 ;
+    rkb:hasInfant false ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "Full" ;
+    rkb:inFloodZone true ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "Crops" ;
+    rkb:isGovtEmployee false .
+
+rkb:H10 a rkb:Household ;
+    rkb:headName "Farah" ;
+    rkb:cnicCode "C-110" ;
+    rkb:hasValidCNIC true ;
+    rkb:memberCount 4 ;
+    rkb:hasInfant true ;
+    rkb:hasChildUnder5 true ;
+    rkb:hasDisabledMember false ;
+    rkb:hasElderlyMember false ;
+    rkb:houseDamage "None" ;
+    rkb:inFloodZone false ;
+    rkb:aidInLast30Days false ;
+    rkb:incomeLost "None" ;
+    rkb:isGovtEmployee false .
