@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640">
+  <defs>
+    <style>
+      .title { font: 700 24px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sub { font: 500 14px "Fira Sans", "Segoe UI", sans-serif; fill: #475569; }
+      .box-title { font: 700 16px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-text { font: 500 13px "Fira Sans", "Segoe UI", sans-serif; fill: #334155; }
+      .white-title { font: 700 17px "Fira Sans", "Segoe UI", sans-serif; fill: #FFFFFF; }
+      .edge-label { font: 700 12px "Fira Code", monospace; fill: #1E293B; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="640" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <text x="36" y="46" class="title">1. ReliefKB Ontology &amp; Household Concept Hierarchy</text>
+  <text x="36" y="70" class="sub">Core classes for households, vulnerability groups, and relief aid items</text>
+
+  <!-- Root: Household -->
+  <rect x="425" y="102" width="256" height="58" rx="14" fill="#0F172A"/>
+  <rect x="420" y="96" width="256" height="58" rx="14" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="548" y="131" text-anchor="middle" class="white-title">Household (Core Class)</text>
+
+  <!-- Connectors from Root -->
+  <path d="M 460 154 L 460 190 L 185 190 L 185 224" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 548 154 L 548 224" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 636 154 L 636 190 L 905 190 L 905 224" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="275" y="176" width="112" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="331" y="192" text-anchor="middle" class="edge-label">CNIC Check</text>
+  <rect x="498" y="176" width="100" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="548" y="192" text-anchor="middle" class="edge-label">Priority</text>
+  <rect x="730" y="176" width="114" height="24" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="787" y="192" text-anchor="middle" class="edge-label">receivesItem</text>
+
+  <!-- Left Branch: Registration -->
+  <rect x="45" y="232" width="286" height="175" rx="16" fill="#CBD5E1"/>
+  <rect x="40" y="226" width="286" height="175" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="40" y="226" width="286" height="40" rx="14" fill="#FEF3C7" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="183" y="252" text-anchor="middle" class="box-title">Registration Status</text>
+
+  <rect x="58" y="282" width="250" height="48" rx="10" fill="#D1FAE5" stroke="#0F172A" stroke-width="2"/>
+  <text x="183" y="303" text-anchor="middle" class="box-title">Registered Household</text>
+  <text x="183" y="321" text-anchor="middle" class="box-text">Valid CNIC (Unique per family)</text>
+
+  <rect x="58" y="340" width="250" height="48" rx="10" fill="#FEE2E2" stroke="#0F172A" stroke-width="2"/>
+  <text x="183" y="361" text-anchor="middle" class="box-title">Unregistered / Duplicate</text>
+  <text x="183" y="379" text-anchor="middle" class="box-text">Missing CNIC or shared CNIC code</text>
+
+  <!-- Center Branch: Vulnerable Household -->
+  <rect x="373" y="232" width="356" height="270" rx="16" fill="#CBD5E1"/>
+  <rect x="368" y="226" width="356" height="270" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="368" y="226" width="356" height="42" rx="14" fill="#E11D48" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="546" y="253" text-anchor="middle" class="white-title">Vulnerable Household (Priority First)</text>
+
+  <rect x="388" y="284" width="316" height="44" rx="10" fill="#FFE4E6" stroke="#0F172A" stroke-width="2"/>
+  <text x="546" y="311" text-anchor="middle" class="box-title">Infant Household (Age &lt; 1 Year)</text>
+
+  <rect x="388" y="336" width="316" height="44" rx="10" fill="#FFE4E6" stroke="#0F172A" stroke-width="2"/>
+  <text x="546" y="363" text-anchor="middle" class="box-title">Young Child Household (Age &lt; 5)</text>
+
+  <rect x="388" y="388" width="316" height="44" rx="10" fill="#FFE4E6" stroke="#0F172A" stroke-width="2"/>
+  <text x="546" y="415" text-anchor="middle" class="box-title">Disabled Member Household</text>
+
+  <rect x="388" y="440" width="316" height="44" rx="10" fill="#FFE4E6" stroke="#0F172A" stroke-width="2"/>
+  <text x="546" y="467" text-anchor="middle" class="box-title">Elderly Household (Age &gt;= 65)</text>
+
+  <!-- Right Branch: Relief Items -->
+  <rect x="767" y="232" width="296" height="270" rx="16" fill="#CBD5E1"/>
+  <rect x="762" y="226" width="296" height="270" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="762" y="226" width="296" height="42" rx="14" fill="#7C3AED" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="910" y="253" text-anchor="middle" class="white-title">Relief Aid Items</text>
+
+  <rect x="782" y="284" width="256" height="44" rx="10" fill="#D1FAE5" stroke="#0F172A" stroke-width="2"/>
+  <text x="910" y="311" text-anchor="middle" class="box-title">Food Package (Flood / Infant)</text>
+
+  <rect x="782" y="336" width="256" height="44" rx="10" fill="#EDE9FE" stroke="#0F172A" stroke-width="2"/>
+  <text x="910" y="363" text-anchor="middle" class="box-title">Shelter Kit (Limited Stock)</text>
+
+  <rect x="782" y="388" width="256" height="44" rx="10" fill="#DBEAFE" stroke="#0F172A" stroke-width="2"/>
+  <text x="910" y="415" text-anchor="middle" class="box-title">Hygiene Kit (Child &lt; 5)</text>
+
+  <rect x="782" y="440" width="256" height="44" rx="10" fill="#EDE9FE" stroke="#0F172A" stroke-width="2"/>
+  <text x="910" y="467" text-anchor="middle" class="box-title">Cash Grant (Limited Stock)</text>
+
+  <!-- Bottom Attributes Strip -->
+  <rect x="44" y="532" width="1018" height="76" rx="14" fill="#CBD5E1"/>
+  <rect x="40" y="526" width="1018" height="76" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="64" y="554" class="box-title">Tracked Household Facts (Open World Ready)</text>
+  <text x="64" y="582" class="box-text">CNIC Code  |  House Damage (Full / Partial / None / Unknown)  |  Flood Zone  |  Prior Aid (30 Days)  |  Income Lost  |  Government Job</text>
+</svg>

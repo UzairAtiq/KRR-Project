@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540">
+  <defs>
+    <style>
+      .title { font: 700 24px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sub { font: 500 14px "Fira Sans", "Segoe UI", sans-serif; fill: #475569; }
+      .id-pill { font: 700 14px "Fira Code", monospace; fill: #FFFFFF; }
+      .card-title { font: 700 17px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .card-text { font: 500 13px "Fira Sans", "Segoe UI", sans-serif; fill: #334155; }
+      .outcome { font: 700 13px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="540" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <text x="36" y="44" class="title">5. Special Edge Cases Resolved Across Test Households</text>
+  <text x="36" y="68" class="sub">Sample outputs when Shelter Stock = 3 and Cash Stock = 2</text>
+
+  <!-- Row 1: 3 Cards -->
+  <!-- H3 Shazia -->
+  <rect x="40" y="102" width="326" height="190" rx="16" fill="#CBD5E1"/>
+  <rect x="34" y="96" width="326" height="190" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="52" y="114" width="90" height="28" rx="8" fill="#E11D48" stroke="#0F172A" stroke-width="2"/>
+  <text x="97" y="133" text-anchor="middle" class="id-pill">H3 Shazia</text>
+  <text x="156" y="133" class="card-title">Rank #1 (Infant)</text>
+  <text x="52" y="166" class="card-text">Issue: Missing CNIC vs. Infant food rule</text>
+  <text x="52" y="188" class="card-text">Rule: Policy 6 overrides Policy 5</text>
+  <rect x="52" y="210" width="290" height="58" rx="10" fill="#D1FAE5" stroke="#0F172A" stroke-width="2"/>
+  <text x="64" y="234" class="outcome">Food: APPROVED (Humanitarian)</text>
+  <text x="64" y="255" class="card-text">Shelter, Hygiene, Cash: REFUSED (No CNIC)</text>
+
+  <!-- H4 & H8 -->
+  <rect x="392" y="102" width="326" height="190" rx="16" fill="#CBD5E1"/>
+  <rect x="386" y="96" width="326" height="190" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="404" y="114" width="110" height="28" rx="8" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+  <text x="459" y="133" text-anchor="middle" class="id-pill">H4 &amp; H8</text>
+  <text x="526" y="133" class="card-title">Ranks #4 &amp; #5</text>
+  <text x="404" y="166" class="card-text">Issue: Aid received within last 30 days</text>
+  <text x="404" y="188" class="card-text">Rule: Disabled (H4) / Child &lt;5 (H8) exception</text>
+  <rect x="404" y="210" width="290" height="58" rx="10" fill="#DBEAFE" stroke="#0F172A" stroke-width="2"/>
+  <text x="416" y="234" class="outcome">Cooldown Waived (Audit Flagged)</text>
+  <text x="416" y="255" style="font:500 11.5px Fira Sans;fill:#334155">H4: Food/Shelter/Cash · H8: Food/Shelter/Hyg.</text>
+
+  <!-- H5 Bushra -->
+  <rect x="744" y="102" width="326" height="190" rx="16" fill="#CBD5E1"/>
+  <rect x="738" y="96" width="326" height="190" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="756" y="114" width="102" height="28" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+  <text x="807" y="133" text-anchor="middle" class="id-pill">H5 Bushra</text>
+  <text x="872" y="133" class="card-title">Rank #2 (Infant)</text>
+  <text x="756" y="166" class="card-text">Issue: Damage &amp; Income are Unknown</text>
+  <text x="756" y="188" class="card-text">Rule: Open-World 3-Valued Evaluation</text>
+  <rect x="756" y="210" width="290" height="58" rx="10" fill="#FEF3C7" stroke="#0F172A" stroke-width="2"/>
+  <text x="768" y="234" class="outcome">Food &amp; Hygiene: APPROVED Now</text>
+  <text x="768" y="255" class="card-text">Shelter &amp; Cash: PENDING VERIFICATION</text>
+
+  <!-- Row 2: 2 Wide Cards -->
+  <!-- H1 & H9 -->
+  <rect x="40" y="316" width="504" height="190" rx="16" fill="#CBD5E1"/>
+  <rect x="34" y="310" width="504" height="190" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="52" y="328" width="110" height="28" rx="8" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
+  <text x="107" y="347" text-anchor="middle" class="id-pill">H1 &amp; H9</text>
+  <text x="176" y="347" class="card-title">Duplicate CNIC C-101 Detection</text>
+  <text x="52" y="380" class="card-text">Issue: Rashid (H1) and Rasheed (H9) share identical CNIC C-101 &amp; family data</text>
+  <text x="52" y="402" class="card-text">Rule: Unique CNIC enforcement keeps first record and blocks second</text>
+  <rect x="52" y="424" width="468" height="58" rx="10" fill="#FEE2E2" stroke="#0F172A" stroke-width="2"/>
+  <text x="66" y="448" class="outcome">H1 (Rashid): APPROVED All 4 Items  |  H9 (Rasheed): BLOCKED (DUP-CNIC)</text>
+  <text x="66" y="469" class="card-text">Prevents double payments while flagging spelling mismatch for audit</text>
+
+  <!-- H6, H7, H10 -->
+  <rect x="566" y="316" width="504" height="190" rx="16" fill="#CBD5E1"/>
+  <rect x="560" y="310" width="504" height="190" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="578" y="328" width="128" height="28" rx="8" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+  <text x="642" y="347" text-anchor="middle" class="id-pill">H6, H7, H10</text>
+  <text x="720" y="347" class="card-title">Priority, Govt Rule &amp; Infant Care</text>
+  <text x="578" y="380" class="card-text">• H6 (Ghulam, aged 75 &amp; 80): Vulnerable elderly; cash waitlisted if stock runs out</text>
+  <text x="578" y="402" class="card-text">• H7 (Kashif, Govt employee): Cash REFUSED (Rule 7b); shelter waitlisted at limit 3</text>
+  <rect x="578" y="424" width="468" height="58" rx="10" fill="#EDE9FE" stroke="#0F172A" stroke-width="2"/>
+  <text x="592" y="448" class="outcome">H10 (Farah, non-flood zone with infant): Food &amp; Hygiene APPROVED</text>
+  <text x="592" y="469" class="card-text">Policy 6 protects every infant household even outside flood zones</text>
+</svg>
