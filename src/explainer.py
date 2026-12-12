@@ -19,7 +19,8 @@ def build_explanation(record):
         )
         summary = f"Priority #{record['priority_rank']} · {vuln}."
         if record["missing_fields"]:
-            summary += f" Missing field(s): {', '.join(record['missing_fields'])}."
+            readable = [f.replace("_", " ") for f in record["missing_fields"]]
+            summary += f" Missing field(s): {', '.join(readable)}."
         if not record["valid_cnic"] and h.get("has_infant"):
             summary += " Unregistered CNIC: humanitarian food override active."
 
