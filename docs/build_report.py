@@ -97,14 +97,14 @@ def build_html() -> str:
       flex-direction: column;
       align-items: center;
       text-align: center;
-      min-height: 268mm;
-      justify-content: space-between;
-      padding: 4mm 0 2mm;
+      min-height: 266mm;
+      justify-content: space-evenly;
+      padding: 6mm 0;
     }}
     .cover-logo {{
       width: auto;
-      height: 122mm;
-      max-width: 92%;
+      height: 62mm;
+      max-width: 65%;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -148,8 +148,8 @@ def build_html() -> str:
       border: 1.5px solid #0F172A;
     }}
     .members-table td {{
-      height: 11mm;
-      padding: 6px 12px;
+      height: 13mm;
+      padding: 8px 12px;
       border: 1.5px solid #0F172A;
       text-align: left;
       font-weight: 600;
@@ -328,7 +328,6 @@ def build_html() -> str:
         <tr><td>1.</td><td></td></tr>
         <tr><td>2.</td><td></td></tr>
         <tr><td>3.</td><td></td></tr>
-        <tr><td>4.</td><td></td></tr>
       </tbody>
     </table>
 
