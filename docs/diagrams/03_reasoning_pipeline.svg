@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500">
+  <defs>
+    <style>
+      .title { font: 700 24px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sub { font: 500 14px "Fira Sans", "Segoe UI", sans-serif; fill: #475569; }
+      .step-num { font: 700 13px "Fira Code", monospace; fill: #FFFFFF; }
+      .box-title { font: 700 17px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-text { font: 500 13px "Fira Sans", "Segoe UI", sans-serif; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="500" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <text x="36" y="44" class="title">3. ReliefKB Four-Stage Reasoning Pipeline</text>
+  <text x="36" y="68" class="sub">From raw field tablet data to prioritized aid grants and human-readable explanations</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="122" width="222" height="240" rx="16" fill="#CBD5E1"/>
+  <rect x="34" y="116" width="222" height="240" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="52" y="134" width="78" height="28" rx="8" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+  <text x="91" y="153" text-anchor="middle" class="step-num">STAGE 1</text>
+  <text x="52" y="192" class="box-title">Classify &amp;</text>
+  <text x="52" y="214" class="box-title">Check Identity</text>
+  <text x="52" y="246" class="box-text">• Spot duplicate CNICs</text>
+  <text x="52" y="270" class="box-text">• Classify Vulnerable</text>
+  <text x="52" y="294" class="box-text">• Score priority points</text>
+  <text x="52" y="318" class="box-text">• Flag missing fields</text>
+
+  <path d="M 258 236 L 298 236" fill="none" stroke="#0F172A" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Stage 2 -->
+  <rect x="310" y="122" width="222" height="240" rx="16" fill="#CBD5E1"/>
+  <rect x="304" y="116" width="222" height="240" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="322" y="134" width="78" height="28" rx="8" fill="#E11D48" stroke="#0F172A" stroke-width="2"/>
+  <text x="361" y="153" text-anchor="middle" class="step-num">STAGE 2</text>
+  <text x="322" y="192" class="box-title">Apply Policy</text>
+  <text x="322" y="214" class="box-title">&amp; Overrides</text>
+  <text x="322" y="246" class="box-text">• Base rules (1, 2, 3, 7)</text>
+  <text x="322" y="270" class="box-text">• Cooldown exception (4)</text>
+  <text x="322" y="294" class="box-text">• Infant food override (6)</text>
+  <text x="322" y="318" class="box-text">• Hold unknown data (H5)</text>
+
+  <path d="M 528 236 L 568 236" fill="none" stroke="#0F172A" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Stage 3 -->
+  <rect x="580" y="122" width="222" height="240" rx="16" fill="#CBD5E1"/>
+  <rect x="574" y="116" width="222" height="240" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="592" y="134" width="78" height="28" rx="8" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/>
+  <text x="631" y="153" text-anchor="middle" class="step-num">STAGE 3</text>
+  <text x="592" y="192" class="box-title">Priority Sort</text>
+  <text x="592" y="214" class="box-title">&amp; Stock Gate</text>
+  <text x="592" y="246" class="box-text">• Vulnerable households</text>
+  <text x="592" y="264" class="box-text">  served first (Rule 8)</text>
+  <text x="592" y="294" class="box-text">• Allocate limited Shelter</text>
+  <text x="592" y="312" class="box-text">  &amp; Cash stock (Rule 9)</text>
+
+  <path d="M 798 236 L 838 236" fill="none" stroke="#0F172A" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Stage 4 -->
+  <rect x="850" y="122" width="222" height="240" rx="16" fill="#CBD5E1"/>
+  <rect x="844" y="116" width="222" height="240" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="862" y="134" width="78" height="28" rx="8" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+  <text x="901" y="153" text-anchor="middle" class="step-num">STAGE 4</text>
+  <text x="862" y="192" class="box-title">Explain Every</text>
+  <text x="862" y="214" class="box-title">Decision</text>
+  <text x="862" y="246" class="box-text">• Approved items</text>
+  <text x="862" y="270" class="box-text">• Refusal reasons</text>
+  <text x="862" y="294" class="box-text">• Missing data holds</text>
+  <text x="862" y="318" class="box-text">• Stock waitlists</text>
+
+  <!-- Bottom Runtime Output Strip -->
+  <rect x="40" y="396" width="1026" height="72" rx="14" fill="#CBD5E1"/>
+  <rect x="34" y="390" width="1026" height="72" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="52" y="408" width="175" height="36" rx="10" fill="#D1FAE5" stroke="#0F172A" stroke-width="2"/>
+  <text x="139" y="431" text-anchor="middle" style="font:700 14px Fira Sans;fill:#065F46">APPROVED</text>
+
+  <rect x="252" y="408" width="175" height="36" rx="10" fill="#FEE2E2" stroke="#0F172A" stroke-width="2"/>
+  <text x="339" y="431" text-anchor="middle" style="font:700 14px Fira Sans;fill:#991B1B">REFUSED</text>
+
+  <rect x="452" y="408" width="215" height="36" rx="10" fill="#FEF3C7" stroke="#0F172A" stroke-width="2"/>
+  <text x="559" y="431" text-anchor="middle" style="font:700 14px Fira Sans;fill:#92400E">PENDING VERIFICATION</text>
+
+  <rect x="692" y="408" width="205" height="36" rx="10" fill="#EDE9FE" stroke="#0F172A" stroke-width="2"/>
+  <text x="794" y="431" text-anchor="middle" style="font:700 14px Fira Sans;fill:#5B21B6">WAITLISTED (STOCK)</text>
+
+  <text x="980" y="431" text-anchor="middle" style="font:700 14px Fira Code;fill:#0F172A">48h SLA Ready</text>
+</svg>

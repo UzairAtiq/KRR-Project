@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600">
+  <defs>
+    <style>
+      .title { font: 700 24px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sub { font: 500 14px "Fira Sans", "Segoe UI", sans-serif; fill: #475569; }
+      .box-title { font: 700 16px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-text { font: 500 13px "Fira Sans", "Segoe UI", sans-serif; fill: #334155; }
+      .white-title { font: 700 18px "Fira Sans", "Segoe UI", sans-serif; fill: #FFFFFF; }
+      .tension { font: 700 12px "Fira Code", monospace; fill: #991B1B; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="600" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <text x="36" y="44" class="title">4. Stakeholders &amp; Conflicting Policy Tensions</text>
+  <text x="36" y="68" class="sub">How ReliefKB balances five competing stakeholder goals within 48 hours</text>
+
+  <!-- Lines from center -->
+  <line x1="550" y1="315" x2="210" y2="175" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="550" y1="315" x2="890" y2="175" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="550" y1="315" x2="210" y2="480" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="550" y1="315" x2="890" y2="480" stroke="#0F172A" stroke-width="2.5"/>
+  <line x1="550" y1="315" x2="550" y2="500" stroke="#0F172A" stroke-width="2.5"/>
+
+  <!-- Central Hub -->
+  <rect x="424" y="256" width="260" height="122" rx="18" fill="#0F172A"/>
+  <rect x="418" y="250" width="260" height="122" rx="18" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="548" y="294" text-anchor="middle" class="white-title">ReliefKB Core</text>
+  <text x="548" y="320" text-anchor="middle" style="font:500 13px Fira Sans;fill:#DBEAFE">Balances Speed, Fairness,</text>
+  <text x="548" y="340" text-anchor="middle" style="font:500 13px Fira Sans;fill:#DBEAFE">Auditability &amp; Care</text>
+
+  <!-- Top Left: District Relief Cell -->
+  <rect x="42" y="106" width="334" height="124" rx="16" fill="#CBD5E1"/>
+  <rect x="36" y="100" width="334" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="36" y="100" width="334" height="36" rx="14" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="203" y="124" text-anchor="middle" class="box-title">District Relief Cell</text>
+  <text x="54" y="158" class="box-text">Wants: Fast decisions, no double payments</text>
+  <rect x="54" y="174" width="298" height="32" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="203" y="195" text-anchor="middle" class="tension">Tension: Speed vs. Careful Verification</text>
+
+  <!-- Top Right: Affected Households -->
+  <rect x="730" y="106" width="334" height="124" rx="16" fill="#CBD5E1"/>
+  <rect x="724" y="100" width="334" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="724" y="100" width="334" height="36" rx="14" fill="#D1FAE5" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="891" y="124" text-anchor="middle" class="box-title">Affected Households</text>
+  <text x="742" y="158" class="box-text">Wants: Fair aid, clear refusal reasons</text>
+  <rect x="742" y="174" width="298" height="32" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="891" y="195" text-anchor="middle" class="tension">Tension: Fairness vs. Limited Stock</text>
+
+  <!-- Bottom Left: NGOs Delivering Aid -->
+  <rect x="42" y="422" width="334" height="124" rx="16" fill="#CBD5E1"/>
+  <rect x="36" y="416" width="334" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="36" y="416" width="334" height="36" rx="14" fill="#FFE4E6" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="203" y="440" text-anchor="middle" class="box-title">NGOs Delivering Aid</text>
+  <text x="54" y="474" class="box-text">Wants: Clear lists, vulnerable served first</text>
+  <rect x="54" y="490" width="298" height="32" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="203" y="511" text-anchor="middle" class="tension">Tension: Care vs. Registration Rules</text>
+
+  <!-- Bottom Right: Auditors / Donors -->
+  <rect x="730" y="422" width="334" height="124" rx="16" fill="#CBD5E1"/>
+  <rect x="724" y="416" width="334" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="724" y="416" width="334" height="36" rx="14" fill="#EDE9FE" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="891" y="440" text-anchor="middle" class="box-title">Auditors &amp; Donors</text>
+  <text x="742" y="474" class="box-text">Wants: Every grant tied to a rule</text>
+  <rect x="742" y="490" width="298" height="32" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="891" y="511" text-anchor="middle" class="tension">Tension: Transparency vs. Privacy</text>
+
+  <!-- Bottom Center: Field Data Collectors -->
+  <rect x="394" y="438" width="312" height="124" rx="16" fill="#CBD5E1"/>
+  <rect x="388" y="432" width="312" height="124" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="388" y="432" width="312" height="36" rx="14" fill="#FEF3C7" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="544" y="456" text-anchor="middle" class="box-title">Field Data Collectors</text>
+  <text x="406" y="490" class="box-text">Wants: Simple tablet entry on site</text>
+  <rect x="406" y="506" width="276" height="32" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="544" y="527" text-anchor="middle" class="tension">Tension: Missing Data vs. Certainty</text>
+</svg>

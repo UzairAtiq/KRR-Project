@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600">
+  <defs>
+    <style>
+      .title { font: 700 24px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .sub { font: 500 14px "Fira Sans", "Segoe UI", sans-serif; fill: #475569; }
+      .panel-title { font: 700 18px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-title { font: 700 15px "Fira Sans", "Segoe UI", sans-serif; fill: #0F172A; }
+      .box-text { font: 500 13px "Fira Sans", "Segoe UI", sans-serif; fill: #334155; }
+      .white-title { font: 700 15px "Fira Sans", "Segoe UI", sans-serif; fill: #FFFFFF; }
+      .rule-tag { font: 700 12px "Fira Code", monospace; fill: #0F172A; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="600" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+  <text x="36" y="44" class="title">2. Defeasible Exceptions &amp; Conflict Resolution</text>
+  <text x="36" y="68" class="sub">How specific overrides resolve Policy 4 exceptions and the Policy 5 vs. Policy 6 clash</text>
+
+  <!-- Left Panel: Policy 4 Cooldown Exception -->
+  <rect x="38" y="98" width="498" height="466" rx="18" fill="#CBD5E1"/>
+  <rect x="32" y="92" width="498" height="466" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="32" y="92" width="498" height="48" rx="16" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="281" y="122" text-anchor="middle" class="panel-title">A. Policy 4 Exceptions (H4 Tariq, H8 Saima)</text>
+
+  <!-- Node: Recent Aid -->
+  <rect x="130" y="172" width="302" height="54" rx="12" fill="#FEF3C7" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="281" y="196" text-anchor="middle" class="box-title">Received Aid in Last 30 Days</text>
+  <text x="281" y="215" text-anchor="middle" class="box-text">H2 (Nadeem), H4 (Tariq), H8 (Saima)</text>
+
+  <!-- Split to Default Refusal vs Specific Exception -->
+  <path d="M 200 226 L 140 314" fill="none" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+  <rect x="64" y="256" width="144" height="24" rx="6" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="136" y="272" text-anchor="middle" class="rule-tag">Rule 4a (Default)</text>
+
+  <path d="M 355 226 L 410 314" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+  <rect x="330" y="256" width="166" height="24" rx="6" fill="#D1FAE5" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="413" y="272" text-anchor="middle" class="rule-tag">More Specific Class</text>
+
+  <!-- Left subnode: No Exception -->
+  <rect x="52" y="322" width="188" height="72" rx="12" fill="#FEE2E2" stroke="#0F172A" stroke-width="2"/>
+  <text x="146" y="349" text-anchor="middle" class="box-title">No Exception (H2)</text>
+  <text x="146" y="369" text-anchor="middle" class="box-text">4 healthy adults</text>
+  <text x="146" y="385" text-anchor="middle" class="box-text">Cooldown blocks aid</text>
+
+  <!-- Right subnode: Exception -->
+  <rect x="278" y="322" width="230" height="72" rx="12" fill="#D1FAE5" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="393" y="349" text-anchor="middle" class="box-title">Disabled / Child &lt; 5</text>
+  <text x="393" y="369" text-anchor="middle" class="box-text">H4 (disabled), H8 (child 4)</text>
+  <text x="393" y="385" text-anchor="middle" class="box-text">Rule 4b overrides Rule 4a</text>
+
+  <!-- Outcomes -->
+  <path d="M 146 394 L 146 446" fill="none" stroke="#E11D48" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <rect x="66" y="454" width="160" height="58" rx="12" fill="#E11D48" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="146" y="481" text-anchor="middle" class="white-title">REFUSED (R4a)</text>
+  <text x="146" y="499" text-anchor="middle" style="font:500 12px Fira Sans;fill:#FFE4E6">Blocked for 30 days</text>
+
+  <path d="M 393 394 L 393 446" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#arr-green)"/>
+  <rect x="293" y="454" width="200" height="58" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="393" y="481" text-anchor="middle" class="white-title">ELIGIBLE (R4b &gt; R4a)</text>
+  <text x="393" y="499" text-anchor="middle" style="font:500 12px Fira Sans;fill:#ECFDF5">Approved with audit note</text>
+
+  <!-- Right Panel: Nixon Diamond Policy 5 vs Policy 6 -->
+  <rect x="574" y="98" width="498" height="466" rx="18" fill="#CBD5E1"/>
+  <rect x="568" y="92" width="498" height="466" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="568" y="92" width="498" height="48" rx="16" fill="#FFE4E6" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="817" y="122" text-anchor="middle" class="panel-title">B. Nixon Diamond Clash: Policy 5 vs. Policy 6 (H3)</text>
+
+  <!-- Top node: H3 Shazia -->
+  <rect x="692" y="172" width="250" height="54" rx="12" fill="#0F172A" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="817" y="196" text-anchor="middle" class="white-title">H3: Shazia's Household</text>
+  <text x="817" y="215" text-anchor="middle" style="font:500 13px Fira Sans;fill:#CBD5E1">No CNIC  +  Has an Infant</text>
+
+  <path d="M 750 226 L 685 280" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 884 226 L 949 280" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="592" y="286" width="200" height="62" rx="12" fill="#FEF3C7" stroke="#0F172A" stroke-width="2"/>
+  <text x="692" y="313" text-anchor="middle" class="box-title">No Valid CNIC</text>
+  <text x="692" y="332" text-anchor="middle" class="box-text">Policy 5: Block all items</text>
+
+  <rect x="842" y="286" width="200" height="62" rx="12" fill="#D1FAE5" stroke="#0F172A" stroke-width="2"/>
+  <text x="942" y="313" text-anchor="middle" class="box-title">Infant Present</text>
+  <text x="942" y="332" text-anchor="middle" class="box-text">Policy 6: Never refuse food</text>
+
+  <!-- Clash and Resolution -->
+  <path d="M 692 348 L 692 446" fill="none" stroke="#E11D48" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <path d="M 730 348 L 870 446" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="785" y1="382" x2="815" y2="412" stroke="#E11D48" stroke-width="4"/>
+  <line x1="815" y1="382" x2="785" y2="412" stroke="#E11D48" stroke-width="4"/>
+
+  <path d="M 942 348 L 942 446" fill="none" stroke="#10B981" stroke-width="3.5" marker-end="url(#arr-green)"/>
+  <rect x="845" y="378" width="194" height="26" rx="6" fill="#D1FAE5" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="942" y="395" text-anchor="middle" class="rule-tag">Strict Priority: R6 &gt; R5</text>
+
+  <rect x="592" y="454" width="206" height="72" rx="12" fill="#FEE2E2" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="695" y="481" text-anchor="middle" class="box-title">Shelter, Hygiene, Cash</text>
+  <text x="695" y="502" text-anchor="middle" class="box-text">REFUSED until CNIC added</text>
+
+  <rect x="826" y="454" width="220" height="72" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="936" y="481" text-anchor="middle" class="white-title">Food Package: APPROVED</text>
+  <text x="936" y="502" text-anchor="middle" style="font:500 12px Fira Sans;fill:#ECFDF5">Humanitarian override active</text>
+</svg>
