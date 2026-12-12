@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReliefKB · Rule Output</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </span>
+      <span class="brand-title">ReliefKB</span>
+      <span class="brand-tag">OWL + Defeasible Rules</span>
+    </div>
+
+    <div class="stock-controls" aria-label="Runtime stock controls">
+      <div class="stepper">
+        <label for="shelterStock">Shelter Stock</label>
+        <div class="stepper-box">
+          <button type="button" class="step-btn" data-target="shelterStock" data-delta="-1" aria-label="Decrease shelter stock">-</button>
+          <input id="shelterStock" type="number" min="0" max="20" value="3">
+          <button type="button" class="step-btn" data-target="shelterStock" data-delta="1" aria-label="Increase shelter stock">+</button>
+        </div>
+      </div>
+
+      <div class="stepper">
+        <label for="cashStock">Cash Stock</label>
+        <div class="stepper-box">
+          <button type="button" class="step-btn" data-target="cashStock" data-delta="-1" aria-label="Decrease cash stock">-</button>
+          <input id="cashStock" type="number" min="0" max="20" value="2">
+          <button type="button" class="step-btn" data-target="cashStock" data-delta="1" aria-label="Increase cash stock">+</button>
+        </div>
+      </div>
+
+      <button type="button" id="resetBtn" class="reset-btn">Reset</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="kpi-strip" id="kpiStrip" aria-label="Decision summary"></section>
+
+    <section class="filter-bar" role="tablist" aria-label="Household filters">
+      <button type="button" class="filter-chip is-active" data-filter="all">All (10)</button>
+      <button type="button" class="filter-chip" data-filter="vulnerable">Vulnerable</button>
+      <button type="button" class="filter-chip" data-filter="override">Overrides</button>
+      <button type="button" class="filter-chip" data-filter="missing">Missing Data</button>
+      <button type="button" class="filter-chip" data-filter="duplicate">Duplicates</button>
+    </section>
+
+    <div class="workspace">
+      <section class="cards-grid" id="cardsGrid" aria-label="Household rule outcomes"></section>
+
+      <aside class="detail-panel" id="detailPanel" aria-label="Selected household rule trace">
+        <div class="detail-empty">Select a household to inspect rule trace.</div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
