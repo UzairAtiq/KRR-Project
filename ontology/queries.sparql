@@ -1,0 +1,70 @@
+PREFIX rkb: <http://example.org/reliefkb#>
+
+# Q1 (District Relief Cell): Find duplicate CNIC registrations
+SELECT ?h1 ?name1 ?h2 ?name2 ?cnic
+WHERE {
+  ?h1 rkb:cnicCode ?cnic ; rkb:headName ?name1 .
+  ?h2 rkb:cnicCode ?cnic ; rkb:headName ?name2 .
+  FILTER (STR(?h1) < STR(?h2))
+}
+
+# Q2 (NGOs): List vulnerable households in a declared flood zone
+SELECT ?h ?name
+WHERE {
+  ?h a rkb:Household ;
+     rkb:headName ?name ;
+     rkb:inFloodZone true .
+  { ?h rkb:hasInfant true }
+  UNION { ?h rkb:hasChildUnder5 true }
+  UNION { ?h rkb:hasDisabledMember true }
+  UNION { ?h rkb:hasElderlyMember true }
+}
+
+# Q3 (Affected Households): Unregistered households with infants (Rule 5 vs Rule 6 conflict)
+SELECT ?h ?name
+WHERE {
+  ?h rkb:headName ?name ;
+     rkb:hasValidCNIC false ;
+     rkb:hasInfant true .
+}
+
+# Q4 (Field Data Collectors): Households with missing house damage or income data
+SELECT ?h ?name
+WHERE {
+  ?h a rkb:Household ; rkb:headName ?name .
+  FILTER ( !EXISTS { ?h rkb:houseDamage ?d } || !EXISTS { ?h rkb:incomeLost ?i } )
+}
+
+# Q5 (Auditors / Donors): Households eligible for shelter kit (Full damage + valid CNIC)
+SELECT ?h ?name
+WHERE {
+  ?h rkb:headName ?name ;
+     rkb:hasValidCNIC true ;
+     rkb:houseDamage "Full" .
+}
+
+# Q6 (District Relief Cell): Recent aid recipients claiming exception via child < 5 or disabled member
+SELECT ?h ?name ?priorAid
+WHERE {
+  ?h rkb:headName ?name ;
+     rkb:aidInLast30Days true ;
+     rkb:priorAidType ?priorAid .
+  { ?h rkb:hasChildUnder5 true } UNION { ?h rkb:hasDisabledMember true }
+}
+
+# Q7 (Auditors / Donors): Cash grant ineligible due to government employment despite income loss
+SELECT ?h ?name ?income
+WHERE {
+  ?h rkb:headName ?name ;
+     rkb:isGovtEmployee true ;
+     rkb:incomeLost ?income .
+  FILTER (?income = "Crops" || ?income = "Livestock")
+}
+
+# Q8 (NGOs): Hygiene kit eligibility (child under 5 and valid CNIC)
+SELECT ?h ?name
+WHERE {
+  ?h rkb:headName ?name ;
+     rkb:hasValidCNIC true ;
+     rkb:hasChildUnder5 true .
+}
