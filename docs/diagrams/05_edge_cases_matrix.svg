@@ -37,7 +37,7 @@
   <text x="404" y="188" class="card-text">Rule: Disabled (H4) / Child &lt;5 (H8) exception</text>
   <rect x="404" y="210" width="290" height="58" rx="10" fill="#DBEAFE" stroke="#0F172A" stroke-width="2"/>
   <text x="416" y="234" class="outcome">Cooldown Waived (Audit Flagged)</text>
-  <text x="416" y="255" class="card-text">H4 gets Food/Shelter/Cash; H8 gets Food/Sh./Hyg.</text>
+  <text x="416" y="255" style="font:500 11.5px Fira Sans;fill:#334155">H4: Food/Shelter/Cash · H8: Food/Shelter/Hyg.</text>
 
   <!-- H5 Bushra -->
   <rect x="744" y="102" width="326" height="190" rx="16" fill="#CBD5E1"/>
