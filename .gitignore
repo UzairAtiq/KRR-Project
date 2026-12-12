@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 docs/.report_tmp.html
+docs/report_preview.html
