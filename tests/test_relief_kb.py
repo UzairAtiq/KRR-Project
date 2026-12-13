@@ -49,6 +49,14 @@ def run_tests():
     assert by_id["H10"]["decisions"]["food"]["status"] == "APPROVED"
     assert by_id["H10"]["decisions"]["hygiene"]["status"] == "APPROVED"
 
+    # Priority tier ordering: infant/disabled (H3, H5, H4, H10) ahead of child<5/elderly (H1, H8, H6)
+    ranks = {hid: by_id[hid]["priority_rank"] for hid in ("H3", "H5", "H4", "H10", "H1", "H8", "H6", "H2", "H7", "H9")}
+    assert ranks["H3"] < ranks["H1"] and ranks["H5"] < ranks["H1"]
+    assert ranks["H4"] < ranks["H1"] and ranks["H10"] < ranks["H1"]
+    assert ranks["H10"] < ranks["H8"] and ranks["H8"] < ranks["H6"]
+    assert ranks["H6"] < ranks["H2"] and ranks["H2"] < ranks["H7"]
+    assert ranks["H7"] < ranks["H9"]
+
     # Runtime stock exhaustion check (Rule 9)
     tight = run_relief_kb(shelter_stock=1, cash_stock=1)
     shelter_approved = [

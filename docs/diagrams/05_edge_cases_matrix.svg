@@ -11,7 +11,7 @@
   </defs>
 
   <rect width="1100" height="540" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
-  <text x="36" y="44" class="title">5. Special Edge Cases Resolved Across Test Households</text>
+  <text x="36" y="44" class="title">Figure 5: Special Edge Cases Resolved Across Test Households</text>
   <text x="36" y="68" class="sub">Sample outputs when Shelter Stock = 3 and Cash Stock = 2</text>
 
   <!-- Row 1: 3 Cards -->

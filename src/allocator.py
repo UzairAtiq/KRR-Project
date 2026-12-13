@@ -15,6 +15,7 @@ def allocate_stock(records, shelter_stock, cash_stock):
         key=lambda pair: (
             1 if pair[1]["duplicate_of"] else 0,
             0 if pair[1]["vulnerable"] else 1,
+            -pair[1].get("priority_tier", 0),
             -pair[1]["priority_score"],
             pair[0],
         ),

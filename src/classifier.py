@@ -16,18 +16,23 @@ def classify_households(households):
                 seen_cnics[cnic] = h["id"]
 
         reasons = []
+        tier = 0
         score = 0
         if h.get("has_disabled"):
             reasons.append("disabled member")
+            tier = 2
             score += 3
         if h.get("has_infant"):
             reasons.append("infant")
+            tier = 2
             score += 3
         if h.get("has_child_under_5") and not h.get("has_infant"):
             reasons.append("child under 5")
+            tier = max(tier, 1)
             score += 2
         if h.get("has_elderly"):
             reasons.append("elderly members (>=65)")
+            tier = max(tier, 1)
             score += 2
         if h.get("has_infant") and not cnic:
             score += 1
@@ -42,6 +47,7 @@ def classify_households(households):
             "household": h,
             "vulnerable": len(reasons) > 0,
             "vulnerability_reasons": reasons,
+            "priority_tier": tier,
             "priority_score": score,
             "missing_fields": missing_fields,
             "duplicate_of": duplicate_of,

@@ -1,6 +1,7 @@
 """Generate the ReliefKB Assignment 4 PDF report in the project root folder."""
 
 import base64
+import html
 import shutil
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.data import HOUSEHOLDS
 from src.engine import run_relief_kb
 
 
@@ -19,6 +21,35 @@ def _data_uri(path: Path, mime: str) -> str:
 
 def _svg_inline(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def _build_household_facts_rows() -> str:
+    rows = []
+    for h in HOUSEHOLDS:
+        cnic = h["cnic"] if h["cnic"] else "<em>None</em>"
+        dmg = h["house_damage"] if h["house_damage"] is not None else "<em>Unknown</em>"
+        inc = h["income_lost"] if h["income_lost"] is not None else "<em>Unknown</em>"
+        zone = "Yes" if h["in_flood_zone"] else "No"
+        aid = f"Yes ({h['prior_aid_type']}, {h['prior_aid_days_ago']}d ago)" if h["aid_last_30_days"] else "No"
+        gov = "Yes" if h["is_govt_employee"] else "No"
+        rows.append(
+            f"<tr>"
+            f"<td><strong>{h['id']}</strong> ({h['head']})</td>"
+            f"<td>{cnic}</td>"
+            f"<td>{html.escape(h['members_desc'])}</td>"
+            f"<td>{dmg}</td>"
+            f"<td>{zone}</td>"
+            f"<td>{aid}</td>"
+            f"<td>{inc}</td>"
+            f"<td>{gov}</td>"
+            f"</tr>"
+        )
+    return "\n".join(rows)
+
+
+def _code_appendix(rel_path: str) -> str:
+    content = (ROOT / rel_path).read_text(encoding="utf-8")
+    return f'<div class="code-box code-appendix">{html.escape(content)}</div>'
 
 
 def _build_results_rows() -> str:
@@ -64,6 +95,12 @@ def build_html() -> str:
     d4 = _svg_inline(ROOT / "docs" / "diagrams" / "04_stakeholder_tensions.svg")
     d5 = _svg_inline(ROOT / "docs" / "diagrams" / "05_edge_cases_matrix.svg")
     results_rows = _build_results_rows()
+    facts_rows = _build_household_facts_rows()
+    app_classifier = _code_appendix("src/classifier.py")
+    app_eligibility = _code_appendix("src/eligibility.py")
+    app_allocator = _code_appendix("src/allocator.py")
+    app_engine = _code_appendix("src/engine.py")
+    app_ttl = _code_appendix("ontology/relief_kb.ttl")
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -148,12 +185,12 @@ def build_html() -> str:
       border: 1.5px solid #0F172A;
     }}
     .members-table td {{
-      height: 13mm;
-      padding: 8px 12px;
+      height: 11mm;
+      padding: 6px 12px;
       border: 1.5px solid #0F172A;
       text-align: left;
       font-weight: 600;
-      color: #475569;
+      color: #0F172A;
       background: #FFFFFF;
     }}
     .cover-meta {{
@@ -283,6 +320,13 @@ def build_html() -> str:
       margin: 6px 0 12px;
       page-break-inside: avoid;
     }}
+    .code-appendix {{
+      font-size: 7.4pt;
+      line-height: 1.32;
+      padding: 8px 10px;
+      page-break-inside: auto;
+      word-break: break-word;
+    }}
 
     .pill {{
       display: inline-block;
@@ -325,9 +369,10 @@ def build_html() -> str:
         </tr>
       </thead>
       <tbody>
-        <tr><td>1.</td><td></td></tr>
-        <tr><td>2.</td><td></td></tr>
-        <tr><td>3.</td><td></td></tr>
+        <tr><td>1. Uzair Attiq</td><td>01-136242-029</td></tr>
+        <tr><td>2. Sanaullah Turab</td><td>01-136242-026</td></tr>
+        <tr><td>3. Khubaib Muhammad</td><td>01-136232-023</td></tr>
+        <tr><td>4. Fatima Irfan</td><td>01-135242-009</td></tr>
       </tbody>
     </table>
 
@@ -391,6 +436,7 @@ def build_html() -> str:
     <li><strong>NGOs Delivering Aid:</strong> Which vulnerable households live inside a declared flood zone and need immediate food and shelter?</li>
     <li><strong>NGOs Delivering Aid:</strong> Which unregistered households must still receive food because they have an infant?</li>
     <li><strong>Auditors and Donors:</strong> Which exact policy rules and overrides support each approved or refused aid decision?</li>
+    <li><strong>Auditors and Donors:</strong> How does the system preserve registration traceability without exposing raw personal health or CNIC details unnecessarily in public summaries?</li>
     <li><strong>Field Data Collectors:</strong> Which records contain unknown fields that need follow-up verification without delaying urgent infant aid?</li>
   </ol>
 
@@ -439,7 +485,7 @@ def build_html() -> str:
         <td><strong>Stock Tie-Breaking</strong></td>
         <td>Rules 8 &amp; 9</td>
         <td>When shelter or cash stock is smaller than the number of eligible families, an ordering rule is needed.</td>
-        <td>Rank by vulnerability severity first (infant/disabled highest, then young child/elderly), then standard households in registration order.</td>
+        <td>Rank by <strong>vulnerability tier first</strong> (Tier 2: infant/disabled highest &gt; Tier 1: young child/elderly &gt; Tier 0: standard), then break within-tier ties by priority score (+3 disabled/infant, +2 child&lt;5 or elderly, +1 unregistered infant or size &ge; 6), then registration ID.</td>
       </tr>
     </tbody>
   </table>
@@ -449,6 +495,12 @@ def build_html() -> str:
     A household is classified as <strong>Vulnerable</strong> if and only if it includes at least one of the following:
     <strong>(a)</strong> an infant under 1 year, <strong>(b)</strong> a child under 5 years,
     <strong>(c)</strong> a member with a disability, or <strong>(d)</strong> an elderly member aged 65 or older (such as Ghulam, H6, aged 75 and 80).
+  </p>
+  <p>
+    <strong>Priority Tier &amp; Tie-Breaking Formula:</strong> Every vulnerable household is placed in
+    <strong>Tier 2</strong> (infant or disabled member) ahead of <strong>Tier 1</strong> (child under 5 or elderly &ge; 65),
+    followed by <strong>Tier 0</strong> (non-vulnerable) and duplicates last. Within the same tier, ties are broken by
+    score (+3 disabled/infant, +2 child&lt;5 or elderly, +1 unregistered infant or household size &ge; 6) and then registration order.
   </p>
   <p>
     <strong>Who might disagree with this definition?</strong>
@@ -573,6 +625,25 @@ R6 (Humanitarian, R6 > R5): infant = true => Food Approved (overrides R5 for Foo
 R7a: incomeLost in {{Crops, Livestock}} => Cash Base Eligible
 R7b (Strict, R7b > R7a): govtEmployee = true => Cash Refused</div>
 
+  <p><strong>Encoded Test Households (H1–H10 Facts; full OWL Turtle ABox in Appendix A):</strong></p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:14%;">ID (Head)</th>
+        <th style="width:9%;">CNIC</th>
+        <th style="width:20%;">Members</th>
+        <th style="width:10%;">Damage</th>
+        <th style="width:8%;">Flood?</th>
+        <th style="width:18%;">Aid Last 30d</th>
+        <th style="width:11%;">Income Lost</th>
+        <th style="width:10%;">Govt Emp?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {facts_rows}
+    </tbody>
+  </table>
+
   <p><strong>Sample Competency Queries (SPARQL):</strong></p>
   <div class="code-box"># Query A: Find duplicate CNIC registrations (District Relief Cell)
 SELECT ?h1 ?name1 ?h2 ?name2 ?cnic WHERE {{
@@ -609,6 +680,15 @@ SELECT ?h ?name WHERE {{
     <li><strong>Efficiency / Cost:</strong> Classifying and checking rules takes linear time per household, sorting by priority takes <em>O(N log N)</em>, and stock allocation takes linear time—finishing in milliseconds, well inside the 48-hour limit.</li>
   </ul>
 
+  <div class="callout callout-blue">
+    <strong>Correctness &amp; Termination Proof Sketch:</strong>
+    <ul>
+      <li><strong>Termination (Proof):</strong> Let <em>N</em> be the finite set of household records (here <em>N</em> = 10) and <em>R</em> = 9 be the fixed set of policy rules. The rules form a strictly acyclic stratification with no recursion or backward chaining (CNIC scan &rarr; classification &rarr; R5/R6 &rarr; R4a/R4b &rarr; base rules R1–R3/R7a &rarr; R7b &rarr; sort &rarr; R9 allocation). Stage 1 scans <em>N</em> records once (<em>O(N)</em>); Stage 2 evaluates each household in constant time (<em>O(N &middot; R)</em>); Stage 3 sorts a finite list (<em>O(N log N)</em>); Stage 4 makes one pass to allocate stock (<em>O(N)</em>). Every loop iterates over a finite collection, so termination is guaranteed.</li>
+      <li><strong>Correctness &amp; Non-Contradiction (Proof):</strong> Every potentially conflicting rule pair is totally ordered by an explicit superiority link: <code>R6 &gt; R5</code> (for Food only), <code>R4b &gt; R4a</code> (for cooldown waiver), and <code>R7b &gt; R7a</code> (for government employees). Whenever both rules in a pair fire for the same household and item, only the superior rule determines the final status—no pair can leave both <em>Eligible</em> and <em>&not;Eligible</em> active. For Rule 9, stock is decremented by 1 only when <code>remaining[item] &gt; 0</code>, preserving the invariant <code>0 &le; allocated &le; initial_stock</code>.</li>
+      <li><strong>Completeness:</strong> Each non-duplicate household-item evaluation returns one exhaustive outcome from <code>{{APPROVED, REFUSED, PENDING_DATA, WAITLISTED_STOCK}}</code>, ensuring no household is silently dropped even when data is missing or stock is exhausted.</li>
+    </ul>
+  </div>
+
   <div class="diagram-block">
     {d2}
     <div class="diagram-caption">Figure 4: Defeasible Exceptions (H4, H8) &amp; Nixon Diamond Conflict (H3)</div>
@@ -621,6 +701,16 @@ SELECT ?h ?name WHERE {{
     <li><strong>Missing Data (H5 Bushra):</strong> Bushra's house damage and income loss are unknown. Under Open-World evaluation, unknown is not treated as false: she immediately receives <strong>Food</strong> and <strong>Hygiene</strong> (since her 8-month infant's facts are known), while <strong>Shelter</strong> and <strong>Cash</strong> are placed on <em>Pending Verification</em> for field follow-up.</li>
     <li><strong>Duplicate Registration (H1 Rashid &amp; H9 Rasheed):</strong> Both records carry CNIC <code>C-101</code> with matching household size and damage. The first record (H1) is processed normally, while H9 is blocked as a duplicate to prevent a second payment and flagged for audit.</li>
   </ul>
+
+  <div class="callout callout-rose">
+    <strong>Defense Note — Rule 4 Exception Scope (H4 Second Shelter Kit &amp; H8 Second Food Package):</strong>
+    Policy 4 imposes a 30-day cooldown <em>&ldquo;except households with a disabled member or a child under 5&rdquo;</em>
+    without limiting that exception to <em>different</em> aid items.
+    <ul>
+      <li><strong>H8 (Saima, Food 5 days ago):</strong> Food is a consumable staple; a family of 6 with a 4-year-old cannot be denied food for 30 days. Re-issuing food under R4b&gt;R4a is necessary and defensible.</li>
+      <li><strong>H4 (Tariq, Shelter kit 20 days ago):</strong> Shelter kits are normally durable, so re-issuing one raises a legitimate audit question. ReliefKB follows the literal policy exception (R4b&gt;R4a) so a disabled household is never wrongly blocked, while <strong>attaching a mandatory audit flag</strong> recording the prior shelter kit (20d ago) for quick field verification (e.g., storm damage to the prior tarp).</li>
+    </ul>
+  </div>
 
   <h2>T3.4 Comparison With a Rejected Reasoning Method</h2>
   <p>
@@ -644,7 +734,7 @@ SELECT ?h ?name WHERE {{
 
   <div class="diagram-block">
     {d5}
-    <div class="diagram-caption">Figure 5: Visual Summary of Key Edge Cases Resolved</div>
+    <div class="diagram-caption">Figure 5: Special Edge Cases Resolved Across Test Households</div>
   </div>
 
   <h2>Sample Test Case Outputs (H1–H10, Shelter Stock = 3, Cash Stock = 2)</h2>
@@ -664,11 +754,37 @@ SELECT ?h ?name WHERE {{
   </table>
 
   <div class="callout callout-rose">
-    <strong>Implementation &amp; Verification:</strong> All rules and test cases are implemented cleanly in Python
+    <strong>Implementation, Repository &amp; Verification:</strong> All rules and test cases are implemented in Python
     (<code>src/</code>), formally modeled in OWL Turtle (<code>ontology/relief_kb.ttl</code>), paired with an
     interactive 2D web dashboard (<code>ui/</code>), and verified by automated assertion tests covering all ten
-    households and stock limits.
+    households, priority tier ordering, and stock limits.<br>
+    <strong>GitHub Repository:</strong> <a href="https://github.com/UzairAtiq/KRR-Project">https://github.com/UzairAtiq/KRR-Project</a>
+    (core engine source and OWL Turtle file also attached below in <strong>Appendix A</strong>).
   </div>
+
+  <!-- APPENDIX A: SOURCE CODE & ONTOLOGY -->
+  <div class="page-break"></div>
+  <h1>Appendix A: Source Code &amp; OWL Ontology</h1>
+  <p>
+    Complete listings of the core ReliefKB Python modules and the formal OWL 2 DL ontology in Turtle format
+    (full repository including web UI, tests, and SPARQL queries:
+    <a href="https://github.com/UzairAtiq/KRR-Project">https://github.com/UzairAtiq/KRR-Project</a>).
+  </p>
+
+  <h2>A.1 Classification &amp; Priority Scoring (<code>src/classifier.py</code>)</h2>
+  {app_classifier}
+
+  <h2>A.2 Defeasible Eligibility Rules (<code>src/eligibility.py</code>)</h2>
+  {app_eligibility}
+
+  <h2>A.3 Priority Sorting &amp; Stock Allocation (<code>src/allocator.py</code>)</h2>
+  {app_allocator}
+
+  <h2>A.4 Pipeline Runner (<code>src/engine.py</code>)</h2>
+  {app_engine}
+
+  <h2>A.5 OWL 2 DL Ontology &amp; H1–H10 ABox (<code>ontology/relief_kb.ttl</code>)</h2>
+  {app_ttl}
 
 </body>
 </html>
@@ -682,6 +798,9 @@ def main():
 
     browser = None
     for candidate in (
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     ):
@@ -689,7 +808,12 @@ def main():
             browser = candidate
             break
     if browser is None:
-        browser = shutil.which("msedge") or shutil.which("chrome")
+        browser = (
+            shutil.which("google-chrome")
+            or shutil.which("chromium")
+            or shutil.which("msedge")
+            or shutil.which("chrome")
+        )
     if not browser:
         raise RuntimeError("Neither Microsoft Edge nor Google Chrome was found to render PDF.")
 

@@ -46,11 +46,12 @@ VulnerableHousehold ≡ Household ⊓ (
 )
 ```
 
-### Priority Score (for ordering among Vulnerable households)
-To break ties when shelter or cash stock is scarce (Policy 8 & 9):
-* `+3` if `hasDisabledMember = true` or `hasInfant = true`
-* `+2` if `hasChildUnder5 = true` (non-infant) or `hasElderlyMember = true`
-* `+1` if `hasValidCNIC = false` and `hasInfant = true` (acute protection need) or household size >= 6
+### Priority Tier & Score (for ordering among Vulnerable households)
+To keep infant and disabled households strictly ahead of young-child/elderly households and break ties deterministically when shelter or cash stock is scarce (Policy 8 & 9):
+* **Tier 2 (highest vulnerable):** `hasInfant = true` or `hasDisabledMember = true` (`H3`, `H5`, `H4`, `H10`)
+* **Tier 1 (standard vulnerable):** `hasChildUnder5 = true` (non-infant) or `hasElderlyMember = true` (`H1`, `H8`, `H6`)
+* **Tier 0 (non-vulnerable):** `H2`, `H7` (duplicates `H9` always last)
+* Within the same tier, break ties by score (`+3` disabled/infant, `+2` child < 5 / elderly, `+1` unregistered infant or household size >= 6), then registration order.
 
 ### Who Might Disagree With This Definition?
 * **Non-vulnerable flood victims with total home/income loss (e.g., `H7` Kashif, 5 members, full house damage, crops lost, or `H2` Nadeem):** Could argue that *economic devastation or total shelter loss* (sleeping outdoors) makes a family just as vulnerable as age/disability, even without children < 5 or elderly members.
